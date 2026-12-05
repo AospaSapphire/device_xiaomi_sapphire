@@ -191,6 +191,12 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
+# QCOM HAL pathmap for SM6225 HALs
+project-path-for = $(strip \
+    $(if $(filter qcom-audio,$(1)),hardware/qcom-caf/sm6225/audio,\
+    $(if $(filter qcom-display,$(1)),hardware/qcom-caf/sm6225/display,\
+    $(if $(filter qcom-media,$(1)),hardware/qcom-caf/sm6225/media))))
+
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := bengal
@@ -283,7 +289,7 @@ ODM_MANIFEST_N7N_SS_FILES := $(DEVICE_PATH)/configs/vintf/manifest_nfc.xml
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
 BOARD_HOSTAPD_DRIVER := NL80211
-BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
+BOARD_HOSTAPD_PRIVATE_LIB := //hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib:lib_driver_cmd_$(BOARD_WLAN_DEVICE)
 BOARD_WPA_SUPPLICANT_DRIVER := $(BOARD_HOSTAPD_DRIVER)
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB := $(BOARD_HOSTAPD_PRIVATE_LIB)
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB_EVENT := "ON"

@@ -22,11 +22,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/sapphire',
-    'hardware/qcom/wlan',
     'hardware/xiaomi',
-    'vendor/qcom/opensource/commonsys-intf/display',
-    'vendor/qcom/opensource/dataservices',
-    'vendor/qcom/opensource/display',
 ]
 
 

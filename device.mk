@@ -8,6 +8,8 @@
 TARGET_BOARD_PLATFORM := bengal
 TARGET_BOARD_SUFFIX := _515
 TARGET_KERNEL_VERSION := 5.15
+KERNEL_PREBUILT_DIR := $(LOCAL_PATH)-kernel
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common
 
 # Enable project quotas and casefolding for emulated storage without sdcardfs
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -526,6 +528,7 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/xiaomi \
+    hardware/qcom/wlan/qcwcn \
     vendor/qcom/opensource/data-ipa-cfg-mgr
 
 # Telephony
