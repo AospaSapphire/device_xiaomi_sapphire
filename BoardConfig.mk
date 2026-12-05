@@ -64,6 +64,7 @@ TARGET_PROVIDES_AUDIO_HAL := true
 $(call soong_config_set, ufsbsg, ufsframework, bsg)
 
 # Bootloader
+TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 TARGET_BOOTLOADER_BOARD_NAME := bengal
 
 # Camera
