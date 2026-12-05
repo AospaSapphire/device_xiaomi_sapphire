@@ -1,0 +1,2 @@
+add_service(vendor_qms, vendor_qms_vndservice)
+allow vendor_qms vendor_qms_vndservice:service_manager find;
