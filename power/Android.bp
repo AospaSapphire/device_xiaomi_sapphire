@@ -1,13 +1,16 @@
+//
+// SPDX-FileCopyrightText: Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
 cc_library_static {
-    name: "libpowermode-ext-sapphire",
-    defaults: [
-        "android.hardware.power-ndk_shared",
-    ],
+    name: "libpowerfeature_ext_sapphire",
     vendor: true,
     srcs: [
-        "power-mode.cpp",
+        "power-feature.cpp",
     ],
     shared_libs: [
         "libbase",
+        "vendor.aospa.power-V1-ndk",
     ],
 }

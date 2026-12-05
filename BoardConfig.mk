@@ -41,7 +41,7 @@ TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := generic
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := sapphire,sapphiren
+TARGET_OTA_ASSERT_DEVICE := sapphire|sapphiren
 
 # Audio
 
@@ -93,9 +93,11 @@ TARGET_PD_SERVICE_ENABLED := true
 TARGET_PER_MGR_ENABLED := true
 
 # Init
-$(call soong_config_set,libinit,vendor_init_lib,//$(DEVICE_PATH):init_sapphire)
+TARGET_INIT_VENDOR_LIB := //$(DEVICE_PATH):init_sapphire
+TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 
 # Kernel prebuilt
+KERNEL_PREBUILT_DIR := $(KERNEL_PATH)
 BOARD_USES_DT := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtbs
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbs/dtbo.img
@@ -144,8 +146,8 @@ BOARD_KERNEL_CMDLINE := \
     rcu_nocbs=all \
     qcom_geni_serial.con_enabled=0 \
     rcutree.enable_rcu_lazy=1 \
-    bootinfo.fingerprint=$(LINEAGE_VERSION) \
-    swinfo.fingerprint=$(LINEAGE_VERSION)
+    bootinfo.fingerprint=$(AOSPA_VERSION) \
+    swinfo.fingerprint=$(AOSPA_VERSION)
 
 # Kernel prebuilt
 TARGET_KERNEL_ARCH := arm64
@@ -188,8 +190,6 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
--include vendor/lineage/config/BoardConfigReservedSize.mk
-
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := bengal
@@ -214,7 +214,11 @@ ENABLE_VENDOR_RIL_SERVICE := true
 
 # Fingerprint
 TARGET_USES_FOD_ZPOS := true
-$(call soong_config_set,surfaceflinger,udfps_lib,//hardware/xiaomi:libudfps_extension.xiaomi)
+TARGET_SURFACEFLINGER_UDFPS_LIB := //hardware/xiaomi:libudfps_extension.xiaomi
+
+# Power
+TARGET_POWER_FEATURE_EXT_LIB := //$(DEVICE_PATH):libpowerfeature_ext_sapphire
+TARGET_TAP_TO_WAKE_NODE := /proc/tp_gesture
 
 # Security
 BOOT_SECURITY_PATCH := 2026-08-01

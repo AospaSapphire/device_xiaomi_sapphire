@@ -1,8 +1,12 @@
 #
-# Copyright (C) 2024 The LineageOS Project
-#
+# SPDX-FileCopyrightText: Paranoid Android
 # SPDX-License-Identifier: Apache-2.0
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_sapphire.mk
+    $(LOCAL_DIR)/aospa_sapphire.mk
+
+COMMON_LUNCH_CHOICES := \
+    aospa_sapphire-user \
+    aospa_sapphire-userdebug \
+    aospa_sapphire-eng
