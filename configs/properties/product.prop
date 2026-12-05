@@ -60,10 +60,6 @@ persist.vendor.adapt.sampler=true
 media.stagefright.audio.deep=false
 persist.mm.enable.prefetch=true
 
-# Remote Provisioning
-remote_provisioning.enable_rkpd=true
-remote_provisioning.hostname=remoteprovisioning.googleapis.com
-
 # Radio
 persist.vendor.radio.enable_temp_dds=true
 ro.vendor.radio.fastdormancy=true

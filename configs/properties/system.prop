@@ -31,9 +31,6 @@ persist.vendor.ims.disableDebugLogs=1
 persist.vendor.ims.disableIMSLogs=1
 persist.vendor.ims.disableQXDMLogs=1
 
-# Fwk-Detect
-ro.vendor.qti.va_aosp.support=1
-
 # HWUI
 debug.hwui.skia_atrace_enabled=false
 config.disable_rtt=true

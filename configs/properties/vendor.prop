@@ -264,7 +264,6 @@ ro.opengles.version=196610
 ro.hardware.keystore_desede=true
 
 # Log
-ro.control_privapp_permissions=enforce
 ro.logd.size=256K
 
 # Media
@@ -340,7 +339,6 @@ zygote.critical_window.minute=10
 ro.vendor.sensors.xiaomi.udfps=true
 
 # Soc
-ro.soc.manufacturer=QTI
 ro.soc.model=SM6225
 
 # Shutdown
