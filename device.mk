@@ -9,7 +9,15 @@ TARGET_BOARD_PLATFORM := bengal
 TARGET_BOARD_SUFFIX := _515
 TARGET_KERNEL_VERSION := 5.15
 KERNEL_PREBUILT_DIR := $(LOCAL_PATH)-kernel
+TARGET_USES_KERNEL_PLATFORM := false
 PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common
+
+# Prebuilt kernel and modules
+PRODUCT_COPY_FILES += \
+    $(KERNEL_PREBUILT_DIR)/kernel:kernel \
+    $(call find-copy-subdir-files,*,$(KERNEL_PREBUILT_DIR)/system_dlkm/,$(TARGET_COPY_OUT_SYSTEM_DLKM)/lib/modules/5.15.194) \
+    $(call find-copy-subdir-files,*,$(KERNEL_PREBUILT_DIR)/vendor_dlkm/,$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules) \
+    $(call find-copy-subdir-files,*,$(KERNEL_PREBUILT_DIR)/vendor_ramdisk/,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules)
 
 # Enable project quotas and casefolding for emulated storage without sdcardfs
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
