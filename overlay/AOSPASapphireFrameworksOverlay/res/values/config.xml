@@ -18,6 +18,5 @@
     <!-- Double tap to wake -->
     <integer name="config_doubleTapKeyCode">143</integer>
     <integer name="config_doubleTapDefault">1</integer>
-    <bool name="config_enableKeyHandler">true</bool>
 
 </resources>
