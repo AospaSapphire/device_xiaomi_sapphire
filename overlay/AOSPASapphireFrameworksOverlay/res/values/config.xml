@@ -12,7 +12,7 @@
     <string name="config_netflixSpoofModel" translatable="false">23129RAA4G</string>
 
     <!-- Pocket Lock -->
-    <bool name="config_pocketModeSupported">true</bool>
+    <bool name="config_pocketModeSupported">false</bool>
     <bool name="config_pocketModeLightSensorSupported">false</bool>
 
     <!-- Double tap to wake -->
