@@ -335,7 +335,8 @@ PRODUCT_PACKAGES += \
     init.recovery.qcom.rc \
     init.target.rc \
     init.xiaomi.rc \
-    ueventd.qcom.rc
+    ueventd.qcom.rc \
+    vendor.sapphire.charger.rc
 
 PRODUCT_PACKAGES += \
     init.class_main.sh \
