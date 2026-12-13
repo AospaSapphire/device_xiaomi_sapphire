@@ -231,16 +231,23 @@ on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
 on charger
-    wait_for_prop vendor.all.modules.ready 1
-    wait /dev/dri/card0
+    # In charger mode, late-init never runs so /dev/.booting is never removed,
+    # causing ueventd's firmware handler to block vendor.modprobe indefinitely
+    # (vendor.all.modules.ready never becomes 1). Trigger firmware_mounts_complete
+    # first to remove /dev/.booting, then wait directly for /dev/dri/card0.
+    trigger firmware_mounts_complete
+    trigger sapphire_charger_start
+
+on sapphire_charger_start
+    wait /dev/dri/card0 15
     chown system system /sys/class/backlight/panel0-backlight/brightness
     chown system system /sys/class/backlight/panel0-backlight/max_brightness
     write /sys/class/backlight/panel0-backlight/brightness 200
-    start vendor.charger
-    start vendor.power_off_alarm
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
     setprop persist.sys.offlinelog.poweroff_charger_log true
+    start vendor.charger
+    start vendor.power_off_alarm
     wait /dev/qg
     start vendor.hvdcp_opti
 
